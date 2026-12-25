@@ -14,7 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 
 @contextmanager
 def local_app(browser, folder, ocr=False):
-    filename = "IRIS-29.1-OCR.html" if ocr else "IRIS-29.1.html"
+    filename = "C.N.E-acoustic-29.1-OCR.html" if ocr else "C.N.E-acoustic-29.1.html"
     print("Opening", filename, flush=True)
     context = browser.new_context(viewport={"width": 1500, "height": 980}, offline=True)
     errors, requests = [], []

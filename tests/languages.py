@@ -1,8 +1,18 @@
-"""Exercise both languages against one offline document and one project."""
+"""Exercise all three languages against one offline document and one project."""
 from pathlib import Path
 import os
+import re
 from playwright.sync_api import expect, sync_playwright
 from browser import local_app, download, params
+
+
+def check_english(page):
+    # Driver names and the language options are intentionally not translated.
+    visible = " ".join(page.locator("body").inner_text().split())
+    for literal in ("Мой динамик 12", "РУС", "УКР"):
+        visible = visible.replace(literal, "")
+    unexpected = re.findall(r"[\u0400-\u04ff]+", visible)
+    assert not unexpected, unexpected
 
 
 def test_languages(browser):
@@ -15,6 +25,19 @@ def test_languages(browser):
         expect(wizard).to_have_value("uk")
         expect(next_button).to_have_text("Далі")
         expect(name).to_have_attribute("placeholder", "Назва динаміка")
+        name.fill("Мой динамик 12")
+        wizard.select_option("en")
+        expect(page).to_have_title("C.N.E acoustic · 29.1 · Loudspeaker design")
+        expect(page.locator("body > header .brand b")).to_have_text("C.N.E acoustic")
+        expect(name).to_have_value("Мой динамик 12")
+        expect(name).to_have_attribute("placeholder", "Driver name")
+        expect(next_button).to_have_text("Next")
+        expect(wizard).to_have_attribute("aria-label", "Interface language")
+        check_english(page)
+        page.reload()
+        expect(header).to_have_value("en")
+        page.locator("#start20").click()
+        expect(wizard).to_have_value("en")
         name.fill("Мой динамик 12")
         wizard.select_option("ru")
         expect(name).to_have_value("Мой динамик 12")
@@ -31,6 +54,9 @@ def test_languages(browser):
         name.fill("Мой динамик 12")
         next_button.click()
         expect(page.locator('[data-kind="vented"]')).to_contain_text("Фазоинвертор")
+        wizard.select_option("en")
+        expect(page.locator('[data-kind="vented"]')).to_contain_text("Bass reflex")
+        check_english(page)
         wizard.select_option("uk")
         expect(page.locator('[data-kind="vented"]')).to_contain_text("Фазоінвертор")
         page.locator('[data-kind="vented"]').click()
@@ -46,6 +72,25 @@ def test_languages(browser):
         expect(page.locator("#projectName")).to_have_text("Фазоінвертор · Мой динамик 12")
         before = params(download(page))
         assert before["name"] == "Мой динамик 12"
+        header.select_option("en")
+        expect(page.locator("#keyNow")).to_contain_text("BR")
+        expect(page.locator("#projectName")).to_have_text("Bass reflex · Мой динамик 12")
+        expect(page.locator("#start20")).to_have_text("New project")
+        assert params(download(page)) == before
+        page.locator('[data-menu="3"]').click()
+        page.locator("#query14").fill("driver")
+        expect(page.locator("#list14")).to_contain_text("Thiele–Small parameters")
+        page.locator("#query14").fill("")
+        page.keyboard.press("Escape")
+        for section, label in {
+            "speaker": "Thiele–Small parameters", "signal": "Amplifier",
+            "analysis": "Enclosure modes", "risk": "Excursion and power",
+            "space": "Floor and supports", "finish": "Compare simulations",
+            "box": "External dimensions",
+        }.items():
+            page.locator("#go20_" + section).click()
+            expect(page.get_by_text(label, exact=True).filter(visible=True).first).to_be_visible()
+            check_english(page)
         header.select_option("ru")
         expect(page.locator("#keyNow")).to_contain_text("ФИ")
         expect(page.locator("#start20")).to_have_text("Новый проект")
@@ -87,7 +132,7 @@ def test_languages(browser):
             page.locator("#start20").click()
         wizard.select_option("ru")
         expect(next_button).to_have_text("Далее")
-        print("PASS: UK / RU, language persistence, wizard, project data and mobile controls")
+        print("PASS: UK / EN / RU, language persistence, wizard, project data and mobile controls")
 
 
 if __name__ == "__main__":

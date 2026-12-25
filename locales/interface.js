@@ -49,13 +49,22 @@
     }
     return result;
   }
+  function localizePart(text) {
+    const labels = languages[lang].labels;
+    let translated = labels && Object.hasOwn(labels, text)
+      ? labels[text] : lang === 'ru' ? text : text.replace(phrases, fragment);
+    // Change decimal separators in display text, never input values or exported data.
+    if (lang === 'en') translated = translated.replace(/(\d),(?=\d)/g, '$1.');
+    // Rebrand display strings only. Keep sample driver names and protocol names.
+    return translated.replace(/\bIRIS\b(?! Demo\b| MCP\b|-acoustics)/g, 'C.N.E acoustic');
+  }
   function translate(text) {
-    if (lang === 'ru' || typeof text !== 'string' || !/[А-Яа-яЁё]/.test(text)) return text;
+    if (typeof text !== 'string' || !/[А-Яа-яЁё]|IRIS|\d,\d/.test(text)) return text;
     const driver = document.getElementById('keyNow')?.title;
-    if (driver && text.includes(driver) && /[А-Яа-яЁё]/.test(driver)) {
-      return text.split(driver).map(part => part.replace(phrases, fragment)).join(driver);
+    if (driver && text.includes(driver)) {
+      return text.split(driver).map(localizePart).join(driver);
     }
-    return text.replace(phrases, fragment);
+    return localizePart(text);
   }
   window.irisTranslate = translate;
   document.documentElement.lang = lang;
@@ -75,10 +84,10 @@
     const current = attr ? node.getAttribute(attr) : node.data;
     const values = originals.get(node) || {};
     const previous = values[attr];
-    if (!current || (!previous && !/[А-Яа-яЁё]/.test(current))) return;
+    if (!current || (!previous && !/[А-Яа-яЁё]|IRIS|\d,\d/.test(current))) return;
     const source = previous?.output === current ? previous.source : current;
     // Leave custom titles intact. The wizard generates "<enclosure> · <driver>".
-    if (node.parentElement?.id === 'projectName' &&
+    if (node.parentElement?.id === 'projectName' && source !== 'Сабвуфер 12″' &&
         !source.endsWith(' · ' + document.getElementById('keyNow')?.title)) return;
     const output = translate(source);
     values[attr] = { source, output };
@@ -147,6 +156,11 @@
       }
       #iw20 .iwHead select.iris-lang {color:var(--inkw);background:var(--bgw);margin-left:auto}
       html[lang=uk] #dock20 :is(#go20_space,#go20_finish) {font-size:10px}
+      html[lang=en] #dock20 #go20_space {font-size:10px}
+      @media(max-width:650px) {
+        body.app20>header .brand b {font-size:14px; letter-spacing:-.4px}
+        body.app20>header .brand svg {width:22px;height:22px}
+      }
       .iris-lang option {background:white;color:#18353f}
       @media print {select.iris-lang {display:none!important}}
     `;

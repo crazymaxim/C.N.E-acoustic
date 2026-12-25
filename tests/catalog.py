@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  errors=[]
  p.set_default_timeout(8000);p.on('pageerror',lambda e:(errors.append(str(e)),print('ERR',e)))
  p.on('request',lambda r:errors.append('unexpected web request') if r.url.startswith('http') else None)
- p.goto(Path(sys.argv[1] if len(sys.argv)>1 else "dist/IRIS-29.1.html").resolve().as_uri())
+ p.goto(Path(sys.argv[1] if len(sys.argv)>1 else "dist/C.N.E-acoustic-29.1.html").resolve().as_uri())
  el=p.locator;cl=lambda s:el(s).click()
  expect(el('#iw20')).to_be_visible();cl('#iwSample')
  print("Catalog",el("#found").inner_text(),el("#results").inner_text()[:180])

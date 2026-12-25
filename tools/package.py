@@ -6,13 +6,13 @@ from build import ROOT, digest
 
 if __name__ == "__main__":
     names = public_files()
-    target = ROOT / "dist" / "IRIS-29.1-preview-source.zip"
+    target = ROOT / "dist" / "C.N.E-acoustic-29.1-preview-source.zip"
     if target.resolve() != target:
         raise ValueError("Linked destination")
     target.parent.mkdir(exist_ok=True)
     with ZipFile(target, "w") as z:
         for name in names:
-            info = ZipInfo("IRIS-29.1-preview/" + name, (1980, 1, 1, 0, 0, 0))
+            info = ZipInfo("C.N.E-acoustic-29.1-preview/" + name, (1980, 1, 1, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, (ROOT/name).read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)

@@ -1,11 +1,11 @@
 'use strict';
-// node tests/physics.cjs [path/to/IRIS-29.1.html]
+// node tests/physics.cjs [path/to/C.N.E-acoustic-29.1.html]
 // Only load a trusted local build. vm here isolates the script globals, not hostile code.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const source = process.argv[2] || path.resolve(__dirname, '../dist/IRIS-29.1.html');
+const source = process.argv[2] || path.resolve(__dirname, '../dist/C.N.E-acoustic-29.1.html');
 const html = fs.readFileSync(source, 'utf8');
 function loadSolvers() {
   const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), m => m[1]);

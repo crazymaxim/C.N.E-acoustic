@@ -1,4 +1,4 @@
-"""Assemble IRIS with Python 3.10+ stdlib. No downloads, no code execution."""
+"""Assemble C.N.E acoustic with Python 3.10+ stdlib. No downloads, no code execution."""
 import argparse
 import hashlib
 import json
@@ -7,7 +7,8 @@ from pathlib import Path
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ("IRIS-29.1.html", "IRIS-29.1-OCR.html")
+NAMES = ("C.N.E-acoustic-29.1.html", "C.N.E-acoustic-29.1-OCR.html")
+ORIGINALS = ("IRIS-29.1.html", "IRIS-29.1-OCR.html")
 EXPECTED = (
     "ab172d5f8cb35d312269e5cad84d74371b50f36dd9e9967b4594fd7b8c2ce61f",
     "0fafbfc53166e17a2397ea1dcb60013221ded52ff3f4712bc731c1e2623117fa",
@@ -21,7 +22,7 @@ def digest(data):
 def checked(path, index):
     data = path.read_bytes()
     if digest(data) != EXPECTED[index]:
-        raise ValueError("Wrong IRIS 29.1 baseline: " + NAMES[index])
+        raise ValueError("Wrong IRIS 29.1 baseline: " + ORIGINALS[index])
     return data
 
 
@@ -59,8 +60,8 @@ def localize(data):
                 or not all(isinstance(v, str) and v.strip() for v in language["messages"].values())):
             raise ValueError("Invalid locale: " + path.name)
         languages[path.stem] = language
-    if "uk" not in languages:
-        raise ValueError("Missing default locale")
+    if not {"uk", "en"} <= languages.keys():
+        raise ValueError("Missing required locale")
     payload = json.dumps(languages, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     script = (folder / "interface.js").read_text(encoding="utf8")
     tag = "<script>" + script.replace("/*LANGUAGES*/", payload) + "</script>"
@@ -71,7 +72,7 @@ def assemble(baseline=None, ocr_from=None):
     spec, orders, files = load_sources()
     lines = {}
     if baseline:
-        for i, name in enumerate(NAMES):
+        for i, name in enumerate(ORIGINALS):
             lines[i] = checked(baseline / name, i).splitlines(keepends=True)
     elif ocr_from:
         lines[1] = checked(ocr_from, 1).splitlines(keepends=True)
@@ -95,8 +96,8 @@ def assemble(baseline=None, ocr_from=None):
         if (b"const localOcr29=" in data) != bool(i):
             raise ValueError("Unexpected OCR payload")
         if baseline and digest(data) != EXPECTED[i]:
-            raise ValueError("Not byte-identical to baseline: " + NAMES[i])
-        built[NAMES[i]] = data if baseline else localize(data)
+            raise ValueError("Not byte-identical to baseline: " + ORIGINALS[i])
+        built[ORIGINALS[i] if baseline else NAMES[i]] = data if baseline else localize(data)
     return built
 
 

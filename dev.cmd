@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 python tools\build.py || goto fail
 if /i "%~1"=="test" goto test
-start "" "dist\IRIS-29.1.html"
+start "" "dist\C.N.E-acoustic-29.1.html"
 exit /b 0
 :test
 python tests\builder.py || exit /b 1

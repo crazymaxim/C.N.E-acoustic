@@ -9,7 +9,7 @@ python3 tools/build.py
 python3 tools/build.py --check
 ```
 
-Откройте `dist/IRIS-29.1.html` через файловый менеджер. По умолчанию процесс создаёт и проверяет только эту версию. При наличии старой копии OCR в dist она не обновляется без явного параметра. Не используйте содержимое dist целиком для публикации.
+Откройте `dist/C.N.E-acoustic-29.1.html` через файловый менеджер. По умолчанию процесс создаёт и проверяет только эту версию. При наличии старой копии OCR в dist она не обновляется без явного параметра. Не используйте содержимое dist целиком для публикации.
 
 ## 2. Preview с локальным OCR
 
@@ -20,7 +20,7 @@ python3 tools/build.py --ocr-from ../baseline/IRIS-29.1-OCR.html
 python3 tools/build.py --ocr-from ../baseline/IRIS-29.1-OCR.html --check
 ```
 
-Дополнительно появится `dist/IRIS-29.1-OCR.html`. Оба HTML самостоятельны. Подключение OCR не меняет байты основной версии. Установка пакетов OCR или подключение CDN во время запуска не требуется.
+Дополнительно появится `dist/C.N.E-acoustic-29.1-OCR.html`. Оба HTML самостоятельны. Подключение OCR не меняет байты основной версии. Установка пакетов OCR или подключение CDN во время запуска не требуется.
 
 ## 3. Локальная сверка оригинала
 
@@ -48,7 +48,7 @@ python3 tests/catalog.py
 Для браузерных тестов используйте отдельное Python-окружение. Только установка инструментов может потребовать интернета. Если Chromium уже установлен, задайте переменную окружения `CHROMIUM_PATH` с путём к исполняемому файлу. На Linux для OCR полезен DejaVu Sans. При наличии обеих версий дополнительно выполните
 
 ```sh
-node tests/physics.cjs dist/IRIS-29.1-OCR.html
+node tests/physics.cjs dist/C.N.E-acoustic-29.1-OCR.html
 python3 tests/browser.py
 node tests/physics.cjs private/verified/IRIS-29.1.html
 node tests/physics.cjs private/verified/IRIS-29.1-OCR.html

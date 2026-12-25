@@ -1,4 +1,10 @@
-# IRIS Acoustics
+# C.N.E acoustic
+
+[Українська · запуск і розробка](CNE.md)
+
+An offline loudspeaker enclosure designer based on [IRIS 29.1 Preview](https://github.com/iq11111/IRIS-acoustics/tree/engineering/baseline-29-1). Run `python tools/build.py`, open `dist/C.N.E-acoustic-29.1.html` and select **EN** in the wizard or toolbar. The interface also supports Ukrainian (default) and Russian. Existing IRIS project files remain compatible.
+
+## Происхождение проекта
 
 Автономное проектирование акустических систем в браузере. Задайте параметры динамика, постройте корпус, сравните АЧХ и ход диффузора, проверьте чертёж. Программа работает с локальными файлами.
 
@@ -13,7 +19,7 @@ python3 tools/build.py
 node tests/physics.cjs
 ```
 
-Откройте **dist/IRIS-29.1.html** двойным щелчком. В мастере выберите «Каталог» → «IRIS Demo 10» или введите параметры вручную. Перед экспериментами сохраните копию текущего проекта в JSON. Одинаковое имя файла в разных каталогах не означает одинаковый набор ресурсов.
+Откройте **dist/C.N.E-acoustic-29.1.html** двойным щелчком. В мастере выберите «Каталог» → «IRIS Demo 10» или введите параметры вручную. Перед экспериментами сохраните копию текущего проекта в JSON. Одинаковое имя файла в разных каталогах не означает одинаковый набор ресурсов.
 
 В основной версии нет сканера. Preview содержит синтетический пример и учебные материалы. Для OCR нужен отдельный локальный комплект. Личные замеры, сторонние базы и сверочные файлы в репозиторий не включены. [Как собрать обе версии](docs/BUILD.md) · [Что изменено в Preview](docs/RIGHTS.md).
 
