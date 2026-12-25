@@ -396,7 +396,7 @@ function openRoom9(){
     clearTimeout(heatTimer);cancelAnimationFrame(heatFrame);
     heatTask?.cancel();heatTask=null;
     el('Probe').hidden=true;
-    el('Refine').textContent='Уточнить';
+    el('Refine').removeAttribute('aria-busy');el('Refine').textContent='Уточнить';
   }
   function fieldControls(){
     field.z=field.follow?state.listener.z:Math.min(field.z,state.h);
@@ -425,7 +425,7 @@ function openRoom9(){
     const done=result=>{
       if(closed||id!==heatSerial)return;
       heatTask=null;
-      el('Refine').textContent='Уточнить';
+      el('Refine').removeAttribute('aria-busy');el('Refine').textContent='Уточнить';
       paintField(result);
       mapStatus(describeField(result,quality));
       fieldControls();drawPlan();
@@ -433,7 +433,7 @@ function openRoom9(){
     const error=e=>{
       if(closed||id!==heatSerial)return;
       heatTask=null;
-      el('Refine').textContent='Уточнить';
+      el('Refine').removeAttribute('aria-busy');el('Refine').textContent='Уточнить';
       mapStatus('Ошибка карты. '+e.message);
     };
     const progress=r=>{
@@ -442,7 +442,7 @@ function openRoom9(){
       mapStatus('Уточнение '+percent+' % · '+(heat?describeField(heat,'на экране'):'расчёт'));
     };
     try{
-      el('Refine').textContent=manual?'Стоп':'Уточнить';
+      el('Refine').setAttribute('aria-busy',String(!!manual));el('Refine').textContent=manual?'Стоп':'Уточнить';
       let finished=false;
       const task=Field10.start(reference,state,{f,z:field.z,...options,fast:false,
         onProgress:progress,onDone:r=>{finished=true;done(r)},onError:e=>{finished=true;error(e)}});
@@ -821,7 +821,7 @@ function openRoom9(){
     warnings();
   };
   on('Refine',()=>{
-    if(el('Refine').textContent==='Стоп'){
+    if(el('Refine').getAttribute('aria-busy')==='true'){
       stopField();mapStatus(heat?describeField(heat,'Уточнение остановлено'):'Уточнение остановлено');
     }else if(root.reportValidity())requestField(true);
   });

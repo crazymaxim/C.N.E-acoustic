@@ -12,6 +12,7 @@ set PYTHONUTF8=1
 if not defined CHROMIUM_PATH set "CHROMIUM_PATH=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
 .venv\Scripts\python.exe tests\browser.py --standard-only || exit /b 1
 .venv\Scripts\python.exe tests\catalog.py || exit /b 1
+.venv\Scripts\python.exe tests\languages.py || exit /b 1
 exit /b 0
 :fail
 pause

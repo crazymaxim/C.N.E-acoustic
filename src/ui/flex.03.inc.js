@@ -49,7 +49,9 @@
   for(const [title,entries] of groups){
    const section=document.createElement('section');section.innerHTML='<h3>'+title+'</h3>';
    for(const [label,go,keywords] of entries){
-    if(!words.every(w=>norm(title+' '+label+' '+keywords).includes(w)))continue;
+    const terms=[title,label,keywords];
+    const index=norm([...terms,...terms.map(window.irisTranslate)].join(' '));
+    if(!words.every(w=>index.includes(w)))continue;
     const b=document.createElement('button');b.textContent=label;b.onclick=()=>{$('dialog').close();setTimeout(go,0)};section.append(b)
    }
    if(section.childElementCount>1)list.append(section)

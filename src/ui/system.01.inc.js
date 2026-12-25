@@ -226,6 +226,7 @@ function syncOverlay29(){
  measured=p.overlays29?.[curve]||null;measure.classList.toggle('on',!!measured)
 }
 
+window.addEventListener('iris-language',draw);
 initTheme12();initDriver9();initNavigation14();initMarkers();initLab15();setupMusic19();setupAgent19();editor();setupDesk20();initHistory22();render();if(!p.ortho27){if(isElbow(p))showElbow();else focusWall26()}
 })();
 </script></body></html>

@@ -50,6 +50,23 @@ def load_sources():
     return spec, orders, files
 
 
+def localize(data):
+    folder = ROOT / "locales"
+    languages = {"ru": {"name": "Русский", "short": "РУС", "messages": {}}}
+    for path in sorted(folder.glob("*.json")):
+        language = json.loads(path.read_text(encoding="utf8"))
+        if (path.stem == "ru" or not language.get("name") or not language.get("messages")
+                or not all(isinstance(v, str) and v.strip() for v in language["messages"].values())):
+            raise ValueError("Invalid locale: " + path.name)
+        languages[path.stem] = language
+    if "uk" not in languages:
+        raise ValueError("Missing default locale")
+    payload = json.dumps(languages, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    script = (folder / "interface.js").read_text(encoding="utf8")
+    tag = "<script>" + script.replace("/*LANGUAGES*/", payload) + "</script>"
+    return data.replace(b"</head>", tag.encode() + b"</head>", 1)
+
+
 def assemble(baseline=None, ocr_from=None):
     spec, orders, files = load_sources()
     lines = {}
@@ -79,7 +96,7 @@ def assemble(baseline=None, ocr_from=None):
             raise ValueError("Unexpected OCR payload")
         if baseline and digest(data) != EXPECTED[i]:
             raise ValueError("Not byte-identical to baseline: " + NAMES[i])
-        built[NAMES[i]] = data
+        built[NAMES[i]] = data if baseline else localize(data)
     return built
 
 

@@ -24,7 +24,7 @@ with sync_playwright() as pw:
  print("Wizard",[(k,value(k)) for k in ("name","fs","qms","qes","vas","re","sd")])
  assert float(value("fs"))==36
  cl('#iwNext');cl('[data-kind="vented"]');cl('#iwNext');cl('#iwSkip')
- expect(el("#iwNext")).to_have_text("Построить короб",timeout=30000)
+ expect(el("#iwNext")).to_have_text("Побудувати корпус",timeout=30000)
  cl('#iwNext');print("built",el("#keyNow").inner_text())
  cl('#bp622');expect(el('#keyNow')).to_contain_text("БП-6");cl('#compare');cl('#bp422')
  print("BP comparison",el('#keyNow').inner_text(),el('#keyOld').inner_text(),el('#graphValue').inner_text())

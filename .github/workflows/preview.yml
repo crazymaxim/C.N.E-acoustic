@@ -34,3 +34,4 @@ jobs:
           export CHROMIUM_PATH
           python3 tests/browser.py --standard-only
           python3 tests/catalog.py
+          python3 tests/languages.py

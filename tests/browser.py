@@ -58,9 +58,9 @@ def new_project(page):
     page.locator('#iw20 [data-kind="vented"]').click()
     page.locator("#iwNext").click()
     page.locator("#iwSkip").click()
-    expect(page.locator("#iwNext")).to_have_text("Построить короб", timeout=30000)
+    expect(page.locator("#iwNext")).to_have_text("Побудувати корпус", timeout=30000)
     page.locator("#iwNext").click()
-    expect(page.locator("#keyNow")).to_contain_text("ФИ")
+    expect(page.locator("#keyNow")).to_contain_text("ФІ")
     saved = params(download(page))
     for key in ("name", "fs", "vas", "re", "sd"):
         assert saved[key] == values[key], key
@@ -82,7 +82,7 @@ def check_scanner(page):
         page.locator("#drop24").click()
     chooser.value.set_files({"name": "synthetic.png", "mimeType": "image/png",
                              "buffer": base64.b64decode(image)})
-    expect(page.locator("#status24")).to_contain_text("Сверьте с оригиналом", timeout=90000)
+    expect(page.locator("#status24")).to_contain_text("Звірте з оригіналом", timeout=90000)
     for key, expected in {"fs": 24.8, "qts": 0.46, "vas": 52.35}.items():
         raw = page.locator(f"#v24_{key}").input_value().replace(",", ".")
         assert raw and float(raw) == expected, f"OCR {key}: {raw}"
@@ -141,9 +141,9 @@ def check_graph(page):
 
 
 def check_modes(page):
-    modes = {"sealed": "ЗЯ", "vented": "ФИ", "horn": "Рупор", "qw": "ЧВ",
-             "bh": "Складной рупор", "bp422": "БП-4", "bp622": "БП-6",
-             "passive25": "ПИ"}
+    modes = {"sealed": "ЗЯ", "vented": "ФІ", "horn": "Рупор", "qw": "ЧХ",
+             "bh": "Складений рупор", "bp422": "БП-4", "bp622": "БП-6",
+             "passive25": "ПВ"}
     for button, label in modes.items():
         page.locator("#" + button).click()
         expect(page.locator("#keyNow")).to_contain_text(label)
@@ -169,7 +169,7 @@ def check_drawings(page):
     for (x, y, w, h), (u, v, a, b) in combinations(boxes, 2):
         assert max(u-x-w, x-u-a, v-y-h, y-v-b) >= 4 - 1e-6, "Kerf clearance"
     pages = page.locator("#sheets22 > svg")
-    expect(pages.last).to_have_attribute("aria-label", re.compile("Карта распила"))
+    expect(pages.last).to_have_attribute("aria-label", re.compile("Карта розкрою"))
     assert pages.count() >= 3
     for svg in pages.all():
         _, _, width, height = map(float, svg.get_attribute("viewBox").split())

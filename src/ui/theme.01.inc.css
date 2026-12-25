@@ -784,7 +784,7 @@ header .brand>span{display:inline-block;font-size:12px;letter-spacing:.1px;font-
 @media(max-width:359px){
  header #simpleToggle span{display:none}
  header #simpleToggle{font-size:11px}
- header #simpleToggle:before{content:'Вид';font-size:11px}
+ header #simpleToggle:before{content:var(--iris-view,'Вид');font-size:11px}
  header #simpleToggle{font-size:0}
  #fillMode button{font-size:11px}
 }
@@ -1407,7 +1407,7 @@ header .brand>span{display:inline-block;font-size:12px;letter-spacing:.1px;font-
 @media(max-width:480px){
  header #simpleToggle span{display:none}
  header #simpleToggle{font-size:0;gap:0;min-width:36px}
- header #simpleToggle::before{display:inline-block;content:'Вид';font-size:11px;width:auto;height:auto;background:none!important;margin:0}
+ header #simpleToggle::before{display:inline-block;content:var(--iris-view,'Вид');font-size:11px;width:auto;height:auto;background:none!important;margin:0}
  header #wizard i{display:none}
  header #wizard{font-size:11px;padding-inline:5px}
  header .brand{min-width:52px;grid-template-columns:1fr}
@@ -1960,7 +1960,7 @@ html[data-theme=dark] #phApp{--phBlue:#8dbfff;--phPale:#243c5e;--phPaper:#19232f
 #phApp #phText29{display:block;color:var(--ink);background:var(--phPaper);border:1px solid var(--line);border-radius:8px;font:12px/1.35 monospace;padding:6px;min-height:60px}
 #phApp.phStale.planar29 :is(.phPlot,.phChart,.phExplain){visibility:hidden}
 #phApp.phStale.planar29 .phGrid{position:relative}
-#phApp.phStale.planar29 .phGrid::before{content:'Вставьте таблицу или выберите файл, затем нажмите «Принять». Для следующего замера выберите другой выход.';position:absolute;inset:0 auto auto 0;width:54%;border-radius:12px;padding:24px;line-height:1.55;background:var(--soft);font-size:13px}
+#phApp.phStale.planar29 .phGrid::before{content:var(--iris-paste,'Вставьте таблицу или выберите файл, затем нажмите «Принять». Для следующего замера выберите другой выход.');position:absolute;inset:0 auto auto 0;width:54%;border-radius:12px;padding:24px;line-height:1.55;background:var(--soft);font-size:13px}
 @media(max-width:800px){#phApp.phStale.planar29 .phGrid::before,#phApp.phStale.planar29 :is(.phPlot,.phChart,.phExplain){display:none}}
 #phApp small,#phApp label,#phApp p,#phApp #phChanges,#phApp #phStatus{font-size:12px;color:var(--muted)}
 #phApp label{display:block}
@@ -2887,7 +2887,7 @@ body>header #backup21:hover,body>header #backup21:focus-visible{background:#3343
 #d21choices [role=status]{margin:12px 0 0}
 #d21printable{display:none}
 @media (max-width:700px){#d21tools button{font-size:11.5px;padding:4px 6px}.app20[data-view=drawing] #blueprint{max-height:75vh;padding:0 6px 9px}#d21tools i{display:none}}
-@media(max-width:425px){#d21tools{display:grid;grid-template-columns:repeat(3,1fr)}#d21tools [data-jump=back]{font-size:0}#d21tools [data-jump=back]::after{content:'Закрыть';font-size:11.5px}}
+@media(max-width:425px){#d21tools{display:grid;grid-template-columns:repeat(3,1fr)}#d21tools [data-jump=back]{font-size:0}#d21tools [data-jump=back]::after{content:var(--iris-close,'Закрыть');font-size:11.5px}}
 @media print{
  body.app20.d21printing>*:not(#d21printable){display:none!important}
  body.app20.d21printing,html:has(body.d21printing){background:white!important;overflow:visible!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;display:block!important}

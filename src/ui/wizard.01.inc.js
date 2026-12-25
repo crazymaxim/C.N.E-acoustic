@@ -75,7 +75,7 @@ function startPi25(d,grams){
  const defs={...fields,...extras,disp:['Вычет из объёма','л',0,600],cut:['Ø выреза','мм',1,1300]};
  const tKeys=['fs','qts','qes','qms','vas','re','sd','le','xmax','pe'],mountKeys=['diam','cut','driverDepth','flange','disp','t','ventDia','ventMin'],coneKeys=['d1','d2','d3','h1','h2','h3','outer','curve'];
  const blank=()=>({v:{volts:'2,83',t:'18',isoGap:'40'},pair:'single',wire:'parallel',watts:false,kind:'',port:'tube',origin:'Вручную',dims:null,tsData:null,profile:null});
- let state=welcomeDraft20||blank(),step=0,proposed=null,epoch=0,derived={},miss=[],advice='',badKeys=[],lock=false;
+ let state=welcomeDraft20||blank(),step=0,needsCalculation=false,proposed=null,epoch=0,derived={},miss=[],advice='',badKeys=[],lock=false;
  const q=id=>dlg.querySelector('#iw'+id),allw=s=>[...dlg.querySelectorAll(s)],val=k=>String(state.v[k]??'').trim();
  const num=k=>/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:[eE][+-]?\d+)?$/.test(val(k))?Number(val(k).replace(',','.')):NaN;
  const within=(k,n)=>Number.isFinite(n)&&n>=defs[k][2]&&n<=defs[k][3];

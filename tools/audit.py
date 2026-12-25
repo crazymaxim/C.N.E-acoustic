@@ -34,6 +34,8 @@ def public_files():
         if area in ("core", "room", "geometry"):
             require(paths("standard") == paths("ocr"), "Divergent solvers " + area)
     selected = sorted(set(files) | {
+        "CNE.md", "dev.cmd", "locales/interface.js", "tests/languages.py",
+        *("locales/" + path.name for path in (ROOT / "locales").glob("*.json")),
         "README.md", "CONTRIBUTING.md", "LICENSE", ".gitignore", ".gitattributes",
         "layout.json", "tools/build.py", "tools/audit.py", "tools/package.py",
         "tests/browser.py", "tests/physics.cjs", "tests/builder.py", "tests/catalog.py",

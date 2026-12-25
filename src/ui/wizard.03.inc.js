@@ -169,7 +169,7 @@
  async function calculate(){
   const token=++epoch,kind=state.kind,preview=q('Preview');
   const target=kind==='pi25'?'piMass25':kind==='sealed'?'vb':kind==='vented'?'fb':'target';
-  proposed=null;lock=false;q('Next').textContent='В редактор';
+  proposed=null;needsCalculation=false;lock=false;q('Next').textContent='В редактор';
   if(review().essential.length){
    preview.innerHTML='<p class="iwAlert">Для расчёта нужны '+review().essential.map(k=>defs[k][0]).join(', ')+'. Данные сохранятся в мастере до закрытия вкладки. Открытый проект не изменится.</p>'+btn('Return','Дополнить параметры');
    q('Return').onclick=()=>go(0);return
@@ -257,7 +257,7 @@
   if(lock)return;
   if(step===0){if(!check29(true))return}else if(!q('Err').hidden){q('Fix')?.focus();return}
   if(step===3){
-   if(!proposed&&q('Next').textContent==='Пересчитать'){calculate();return}
+   if(!proposed&&needsCalculation){calculate();return}
    if(!proposed){exit();notify('Черновик остался в мастере до закрытия вкладки. Проект не изменён.');return}
    try{
     const proposal=validate({...proposed,duo29:null,overlays29:null});
@@ -281,5 +281,5 @@
   go(step+1)
  }
  function go(to){
-  ++epoch;step=to;lock=false;proposed=null;checking29=false;
+  ++epoch;step=to;lock=false;needsCalculation=false;proposed=null;checking29=false;
   const escaped=esc(intro[step]);

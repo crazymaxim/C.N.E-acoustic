@@ -42,7 +42,7 @@
     if(coneKeys.includes(k))state.profile=null;
     figure()
    }
-   if(step===3){++epoch;lock=false;proposed=null;q('Next').disabled=false;q('Next').textContent='Пересчитать';q('Preview').textContent='Новая цель пока не применена.'}
+   if(step===3){++epoch;lock=false;needsCalculation=true;proposed=null;q('Next').disabled=false;q('Next').textContent='Пересчитать';q('Preview').textContent='Новая цель пока не применена.'}
   });
   if(!step){
    signal();
