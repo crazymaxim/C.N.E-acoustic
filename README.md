@@ -1,4 +1,25 @@
-# IRIS-acoustics
+# C.N.E acoustic
+
+Автономний застосунок для проєктування акустичних систем і моделювання корпусів.
+Цей форк базується на IRIS 29.1 Preview. Мови інтерфейсу — українська, English і русский.
+
+[Код C.N.E acoustic](https://github.com/crazymaxim/C.N.E-acoustic/tree/cne/dev) · [Запуск у Windows](https://github.com/crazymaxim/C.N.E-acoustic/blob/cne/dev/CNE.md) · [Ліцензія AGPL-3.0](https://github.com/crazymaxim/C.N.E-acoustic/blob/cne/dev/LICENSE)
+
+### Quick start
+
+With Git and Python 3.10 or later installed, run
+
+```sh
+git clone --branch cne/dev https://github.com/crazymaxim/C.N.E-acoustic.git
+cd C.N.E-acoustic
+python tools/build.py
+```
+
+Open `dist/C.N.E-acoustic-29.1.html` in Chrome or Edge. Select **EN** in the wizard or toolbar for English.
+
+## Оригінальний проєкт IRIS
+
+Нижче наведено опис автора й посилання на випуски оригінального IRIS.
 
 **IRIS** — бесплатный проект для расчёта и визуализации акустических систем и оформлений. / Free loudspeaker enclosure design and acoustic simulation.
 
