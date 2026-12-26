@@ -7824,6 +7824,7 @@
     "ячеек. Уточните сетку или измените размеры": "of cells. Clarify mesh or change dimensions",
     "ячейках по меньшей стороне. Расхождение сечения на сетке до": "cells by the smaller side. Cross-section deviation on the mesh up to",
     "ячейки": "cells",
-    "ё": "y"
+    "ё": "y",
+    "Волны и АЧХ": "Waves & response"
   }
 }

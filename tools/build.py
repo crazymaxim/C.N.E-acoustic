@@ -84,6 +84,7 @@ def assemble(baseline=None, ocr_from=None):
         return b"".join(lines[i][first - 1:last])
 
     if baseline:
+        files["src/ui/waves.inc.js"] = b""  # Fork-only comparison view
         for path, location in spec["compatibility"].items():
             files[path] = segment(location)
     if lines:

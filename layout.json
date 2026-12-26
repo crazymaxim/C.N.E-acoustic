@@ -248,6 +248,7 @@
       ]
     },
     "src/ui/flex.03.inc.js",
+    "src/ui/waves.inc.js",
     "src/ui/air.01.inc.js",
     "src/ui/preview.01.inc.js",
     "src/ui/plot.01.inc.js",
